@@ -1,0 +1,13 @@
+{
+  "name": "backend-03",
+  "version": "1.0.0",
+  "description": "REST API на Express и MongoDB",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
