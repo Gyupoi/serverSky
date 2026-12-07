@@ -5,11 +5,13 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
     minlength: 2,
+    maxlength: 20,
   },
   lastName: {
     type: String,
     required: true,
     minlength: 2,
+    maxlength: 20,
   },
   username: {
     type: String,

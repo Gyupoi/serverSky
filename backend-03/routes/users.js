@@ -1,11 +1,11 @@
-
-const express = require('express');
+const express = require("express");
+const mongoose = require("mongoose");
 const router = express.Router();
 
-const User = require('../models/User');
+const User = require("../models/User");
 
 // GET — получить всех пользователей
-router.get('/', async (req, res, next) => {
+router.get("/", async (req, res, next) => {
   try {
     const users = await User.find();
     res.json(users);
@@ -15,12 +15,16 @@ router.get('/', async (req, res, next) => {
 });
 
 // GET — получить пользователя по ID
-router.get('/:id', async (req, res, next) => {
+router.get("/:id", async (req, res, next) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
     const user = await User.findById(req.params.id);
 
     if (!user) {
-      return res.status(404).json({ message: 'User not found' });
+      return res.status(404).json({ message: "User not found" });
     }
 
     res.json(user);
@@ -30,7 +34,7 @@ router.get('/:id', async (req, res, next) => {
 });
 
 // POST — создать пользователя
-router.post('/', async (req, res, next) => {
+router.post("/", async (req, res, next) => {
   try {
     const user = await User.create(req.body);
     res.status(201).json(user);
@@ -40,16 +44,19 @@ router.post('/', async (req, res, next) => {
 });
 
 // PUT — обновить пользователя
-router.put('/:id', async (req, res, next) => {
+router.put("/:id", async (req, res, next) => {
   try {
-    const user = await User.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true, runValidators: true }
-    );
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
+    const user = await User.findByIdAndUpdate(req.params.id, req.body, {
+      new: true,
+      runValidators: true,
+    });
 
     if (!user) {
-      return res.status(404).json({ message: 'User not found' });
+      return res.status(404).json({ message: "User not found" });
     }
 
     res.json(user);
@@ -59,12 +66,16 @@ router.put('/:id', async (req, res, next) => {
 });
 
 // DELETE — удалить пользователя
-router.delete('/:id', async (req, res, next) => {
+router.delete("/:id", async (req, res, next) => {
   try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ message: "User not found" });
+    }
+
     const user = await User.findByIdAndDelete(req.params.id);
 
     if (!user) {
-      return res.status(404).json({ message: 'User not found' });
+      return res.status(404).json({ message: "User not found" });
     }
 
     res.json(user);

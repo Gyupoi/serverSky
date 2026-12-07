@@ -1,11 +1,27 @@
+require("dotenv").config();
+
 const mongoose = require("mongoose");
 const express = require("express");
+const cors = require("cors");
 
 const usersRouter = require("./routes/users");
 const booksRouter = require("./routes/books");
 
 const app = express();
 const PORT = 3005;
+
+// Логирование каждого запроса
+app.use((req, res, next) => {
+  console.log(req.originalUrl);
+  next();
+});
+
+// Разрешаем запросы с localhost
+app.use(
+  cors({
+    origin: /^http:\/\/localhost(:\d+)?$/,
+  }),
+);
 
 // Позволяет серверу принимать JSON
 app.use(express.json());
@@ -32,7 +48,7 @@ app.use((err, req, res, next) => {
 
 // Подключение к MongoDB
 mongoose
-  .connect("mongodb://127.0.0.1:27017/library")
+  .connect(process.env.MONGODB_URI)
   .then(() => {
     console.log("MongoDB connected successfully");
 
